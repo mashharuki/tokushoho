@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="特定商取引法に基づく表記">
+  <title>特定商取引法に基づく表記</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Noto Sans JP", sans-serif;
+      color: #233044;
+      background: #f4f7fb;
+      line-height: 1.7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 18px;
+    }
+
+    main {
+      width: min(100%, 800px);
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px);
+      background: #fff;
+      border: 1px solid #e3e9f1;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgb(35 48 68 / 6%);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: #17365d;
+      font-size: clamp(1.55rem, 5vw, 2rem);
+      line-height: 1.4;
+    }
+
+    .intro,
+    .note {
+      color: #59677a;
+    }
+
+    .notice {
+      margin: 24px 0;
+      padding: 14px 16px;
+      background: #f1f6fc;
+      border-left: 4px solid #4b83bd;
+      border-radius: 4px;
+      font-size: 0.94rem;
+    }
+
+    dl {
+      margin: 28px 0 36px;
+      border-top: 1px solid #e3e9f1;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.8fr) 1.6fr;
+      gap: 12px 24px;
+      padding: 17px 4px;
+      border-bottom: 1px solid #e3e9f1;
+    }
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .placeholder {
+      color: #315f91;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: #17365d;
+      font-size: 1.25rem;
+    }
+
+    .help-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 9px 16px;
+      color: #fff;
+      background: #285d91;
+      border: 0;
+      border-radius: 7px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d496f;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8bb9e7;
+      outline-offset: 3px;
+    }
+
+    #dynamic-info {
+      min-height: 90px;
+      padding: 18px;
+      background: #f8fafc;
+      border: 1px solid #e3e9f1;
+      border-radius: 8px;
+    }
+
+    #dynamic-info p:first-child {
+      margin-top: 0;
+    }
+
+    #dynamic-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .htmx-request {
+      opacity: 0.65;
+    }
+
+    .loading {
+      display: none;
+      color: #59677a;
+      font-size: 0.9rem;
+    }
+
+    #loading.htmx-request {
+      display: inline;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: #718096;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      main {
+        border-radius: 10px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 14px 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>特定商取引法に基づく表記</h1>
+    <p class="intro">当ページでは、支援のお申し込みに関する情報を掲載しています。</p>
+    <p class="notice">
+      公開前に、各項目を実際の運営内容に合わせて編集してください。
+      特に支払方法・提供内容・キャンセル条件は、利用者に誤解のないよう具体的に記載してください。
+    </p>
+
+    <dl>
+      <div class="row">
+        <dt>事業者の名称（販売業者）</dt>
+        <dd><span class="placeholder">近藤 晴輝</span></dd>
+      </div>
+      <div class="row">
+        <dt>運営統括責任者</dt>
+        <dd><span class="placeholder">近藤 晴輝</span></dd>
+      </div>
+      <div class="row">
+        <dt>所在地</dt>
+        <dd><span class="placeholder">請求があった場合、遅滞なく開示します。</span></dd>
+      </div>
+      <div class="row">
+        <dt>電話番号</dt>
+        <dd><span class="placeholder">請求があった場合、遅滞なく開示します。</span></dd>
+      </div>
+      <div class="row">
+        <dt>メールアドレス</dt>
+        <dd><span class="placeholder">avp.104.106.107@ae.auone-net.jp</span></dd>
+      </div>
+      <div class="row">
+        <dt>販売価格（支援金額）</dt>
+        <dd><span class="placeholder">[支援金額・選択肢を記載]</span>（各申込画面にも表示します）</dd>
+      </div>
+      <div class="row">
+        <dt>追加手数料等の追加料金</dt>
+        <dd><span class="placeholder">ありません</span></dd>
+      </div>
+      <div class="row">
+        <dt>代金の支払時期</dt>
+        <dd><span class="placeholder">[申込時・決済確定時など、実際の支払時期を記載]</span></dd>
+      </div>
+      <div class="row">
+        <dt>代金の支払方法</dt>
+        <dd><span class="placeholder">[利用可能な決済方法を記載]</span></dd>
+      </div>
+      <div class="row">
+        <dt>商品の引渡時期（役務の提供時期）</dt>
+        <dd><span class="placeholder">[物品の発送時期、または支援に対する活動・サービスの提供時期を記載]</span></dd>
+      </div>
+      <div class="row">
+        <dt>返品・キャンセル・解約について</dt>
+        <dd><span class="placeholder">[キャンセル・解約の方法と期限、返金の可否・条件を記載]</span></dd>
+      </div>
+    </dl>
+
+    <section aria-labelledby="help-title">
+      <h2 id="help-title">開示請求・お問い合わせ／よくある質問</h2>
+      <p class="note">ボタンを押すと、案内をこのページ内に表示します。</p>
+      <div class="help-controls">
+        <button type="button" hx-get="contact.html" hx-target="#dynamic-info" hx-swap="innerHTML" hx-indicator="#loading">
+          開示請求・お問い合わせ方法
+        </button>
+        <button type="button" hx-get="faq.html" hx-target="#dynamic-info" hx-swap="innerHTML" hx-indicator="#loading">
+          よくある質問
+        </button>
+      </div>
+      <span id="loading" class="loading" role="status">読み込み中…</span>
+      <div id="dynamic-info" aria-live="polite">
+        <p>案内を表示するには、上のボタンを選択してください。</p>
+        <p class="note">読み込めない場合は、ページを再読み込みするか、メールでお問い合わせください。</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>最終更新日：<span class="placeholder">[YYYY年MM月DD日]</span></p>
+    </footer>
+  </main>
+</body>
+</html>
