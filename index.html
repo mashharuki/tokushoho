@@ -182,47 +182,47 @@
     <dl>
       <div class="row">
         <dt>事業者の名称（販売業者）</dt>
-        <dd><span class="placeholder">近藤 晴輝</span></dd>
+        <dd><span class="placeholder" data-config="sellerName">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>運営統括責任者</dt>
-        <dd><span class="placeholder">近藤 晴輝</span></dd>
+        <dd><span class="placeholder" data-config="responsiblePerson">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>所在地</dt>
-        <dd><span class="placeholder">請求があった場合、遅滞なく開示します。</span></dd>
+        <dd><span class="placeholder" data-config="address">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>電話番号</dt>
-        <dd><span class="placeholder">請求があった場合、遅滞なく開示します。</span></dd>
+        <dd><span class="placeholder" data-config="phone">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>メールアドレス</dt>
-        <dd><span class="placeholder">avp.104.106.107@ae.auone-net.jp</span></dd>
+        <dd><span class="placeholder" data-config="email">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>販売価格（支援金額）</dt>
-        <dd><span class="placeholder">[支援金額・選択肢を記載]</span>（各申込画面にも表示します）</dd>
+        <dd><span class="placeholder" data-config="price">読み込み中…</span>（各申込画面にも表示します）</dd>
       </div>
       <div class="row">
         <dt>追加手数料等の追加料金</dt>
-        <dd><span class="placeholder">ありません</span></dd>
+        <dd><span class="placeholder" data-config="additionalFees">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>代金の支払時期</dt>
-        <dd><span class="placeholder">[申込時・決済確定時など、実際の支払時期を記載]</span></dd>
+        <dd><span class="placeholder" data-config="paymentTiming">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>代金の支払方法</dt>
-        <dd><span class="placeholder">[利用可能な決済方法を記載]</span></dd>
+        <dd><span class="placeholder" data-config="paymentMethod">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>商品の引渡時期（役務の提供時期）</dt>
-        <dd><span class="placeholder">[物品の発送時期、または支援に対する活動・サービスの提供時期を記載]</span></dd>
+        <dd><span class="placeholder" data-config="deliveryTiming">読み込み中…</span></dd>
       </div>
       <div class="row">
         <dt>返品・キャンセル・解約について</dt>
-        <dd><span class="placeholder">[キャンセル・解約の方法と期限、返金の可否・条件を記載]</span></dd>
+        <dd><span class="placeholder" data-config="cancellationPolicy">読み込み中…</span></dd>
       </div>
     </dl>
 
@@ -238,6 +238,7 @@
         </button>
       </div>
       <span id="loading" class="loading" role="status">読み込み中…</span>
+      <p id="config-status" role="status" aria-live="polite"></p>
       <div id="dynamic-info" aria-live="polite">
         <p>案内を表示するには、上のボタンを選択してください。</p>
         <p class="note">読み込めない場合は、ページを再読み込みするか、メールでお問い合わせください。</p>
@@ -245,8 +246,41 @@
     </section>
 
     <footer>
-      <p>最終更新日：<span class="placeholder">[YYYY年MM月DD日]</span></p>
+      <p>最終更新日：<span class="placeholder" data-config="lastUpdated">読み込み中…</span></p>
     </footer>
   </main>
+  <script>
+    const configPromise = fetch("config.json").then((response) => {
+      if (!response.ok) {
+        throw new Error(`config.json の読み込みに失敗しました (${response.status})`);
+      }
+      return response.json();
+    });
+
+    function renderConfig(root) {
+      configPromise.then((config) => {
+        root.querySelectorAll("[data-config]").forEach((element) => {
+          const key = element.dataset.config;
+          const value = config[key];
+          if (typeof value !== "string") {
+            throw new Error(`config.json に "${key}" の文字列設定がありません。`);
+          }
+          element.textContent = value;
+        });
+      }).catch((error) => {
+        document.querySelector("#config-status").textContent =
+          "設定を読み込めませんでした。config.json を確認してページを再読み込みしてください。";
+        root.querySelectorAll("[data-config]").forEach((element) => {
+          element.textContent = "設定エラー";
+        });
+        console.error("ページ設定の読み込みエラー:", error);
+      });
+    }
+
+    renderConfig(document);
+    document.body.addEventListener("htmx:afterSwap", (event) => {
+      renderConfig(event.detail.target);
+    });
+  </script>
 </body>
 </html>
